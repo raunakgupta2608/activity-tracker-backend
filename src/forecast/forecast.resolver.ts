@@ -1,27 +1,19 @@
-import {
-  Query,
-  Resolver,
-  Args,
-} from '@nestjs/graphql';
+import { Query, Resolver, Args } from '@nestjs/graphql';
 
 import { ForecastService } from './forecast.service';
-import { CityForecast } from './dto/city-forecast.output';
+import { CityForecastResult } from './models/city-forecast.model';
 
 @Resolver()
 export class ForecastResolver {
-  constructor(
-    private readonly forecastService: ForecastService,
-  ) {}
+  constructor(private readonly forecastService: ForecastService) {}
 
-  @Query(() => CityForecast, {
+  @Query(() => CityForecastResult, {
     name: 'cityForecast',
   })
   async cityForecast(
     @Args('city')
     city: string,
-  ) {
-    return this.forecastService.getCityForecast(
-      city,
-    );
+  ): Promise<CityForecastResult> {
+    return this.forecastService.getCityForecast(city);
   }
 }

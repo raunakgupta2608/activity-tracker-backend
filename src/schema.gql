@@ -2,15 +2,23 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
-type ActivityRanking {
-  activity: String!
-  bestDay: String!
-  dailyScores: [DailyScore!]!
-  rating: String!
-  score: Int!
+enum Activity {
+  INDOOR
+  OUTDOOR
+  SKIING
+  SURFING
 }
 
-type CityForecast {
+type ActivityRanking {
+  activity: Activity!
+  bestDay: String!
+  dailyScores: [DayScore!]!
+  rating: String!
+  score: Float!
+  weekSummary: String
+}
+
+type CityForecastResult {
   city: String!
   country: String!
   latitude: Float!
@@ -18,11 +26,23 @@ type CityForecast {
   rankings: [ActivityRanking!]!
 }
 
-type DailyScore {
+type DayScore {
+  conditions: WeatherConditions
   date: String!
-  score: Int!
+  score: Float!
 }
 
 type Query {
-  cityForecast(city: String!): CityForecast!
+  cityForecast(city: String!): CityForecastResult!
+}
+
+type WeatherConditions {
+  precipitationProbabilityMax: Float!
+  precipitationSum: Float!
+  snowfallSum: Float!
+  sunshineDuration: Float!
+  temperatureMax: Float!
+  temperatureMin: Float!
+  waveHeightMax: Float
+  windSpeedMax: Float!
 }

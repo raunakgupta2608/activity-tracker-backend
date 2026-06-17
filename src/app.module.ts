@@ -9,14 +9,8 @@ import { ForecastModule } from './forecast/forecast.module';
   imports: [
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
-
-      autoSchemaFile: join(
-        process.cwd(),
-        'src/schema.gql',
-      ),
-
+      autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
       sortSchema: true,
-
       playground: true,
     }),
 
