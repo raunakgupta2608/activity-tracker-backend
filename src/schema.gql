@@ -1,0 +1,28 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type ActivityRanking {
+  activity: String!
+  bestDay: String!
+  dailyScores: [DailyScore!]!
+  rating: String!
+  score: Int!
+}
+
+type CityForecast {
+  city: String!
+  country: String!
+  latitude: Float!
+  longitude: Float!
+  rankings: [ActivityRanking!]!
+}
+
+type DailyScore {
+  date: String!
+  score: Int!
+}
+
+type Query {
+  cityForecast(city: String!): CityForecast!
+}
